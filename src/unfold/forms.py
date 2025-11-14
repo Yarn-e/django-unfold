@@ -125,6 +125,31 @@ class UserCreationForm(BaseUserCreationForm):
 
 
 class UserChangeForm(BaseUserChangeForm):
+    random_name = forms.CharField(
+        label="Random name",
+        required=False,
+    )
+
+    full_name = forms.CharField(
+        label="Full name",
+        required=False,
+    )
+
+    full_name_alias = forms.CharField(
+        label="Full name alias",
+        required=False,
+    )
+
+    username_alias = forms.CharField(
+        label="Username alias",
+        required=False,
+    )
+
+    nickname = forms.CharField(
+        label="Nickname",
+        required=False,
+    )
+
     def __init__(
         self,
         *args,

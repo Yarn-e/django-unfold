@@ -28,6 +28,81 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     change_password_form = AdminPasswordChangeForm
     inlines = [UserTagInline]
 
+    fieldsets = (
+        (None, {"fields": ("username", "password")}),
+        (
+            "Tabular fieldset for field: first_name",
+            {
+                "classes": ("tab",),
+                "fields": ("first_name",),
+            },
+        ),
+        (
+            "Tabular fieldset for field: last_name",
+            {"classes": ("tab",), "fields": ("last_name",)},
+        ),
+        (
+            "Tabular fieldset for field: email",
+            {"classes": ("tab",), "fields": ("email",)},
+        ),
+        (
+            "Tabular fieldset for field: is_active",
+            {"classes": ("tab",), "fields": ("is_active",)},
+        ),
+        (
+            "Tabular fieldset for field: is_staff",
+            {"classes": ("tab",), "fields": ("is_staff",)},
+        ),
+        (
+            "Tabular fieldset for field: is_superuser",
+            {"classes": ("tab",), "fields": ("is_superuser",)},
+        ),
+        (
+            "Tabular fieldset for field: groups",
+            {"classes": ("tab",), "fields": ("groups",)},
+        ),
+        (
+            "Tabular fieldset for field: user_permissions",
+            {"classes": ("tab",), "fields": ("user_permissions",)},
+        ),
+        (
+            "Tabular fieldset for field: last_login",
+            {"classes": ("tab",), "fields": ("last_login",)},
+        ),
+        (
+            "Tabular fieldset for field: date_joined",
+            {"classes": ("tab",), "fields": ("date_joined",)},
+        ),
+        (
+            "Tabular fieldset for field: content_type",
+            {"classes": ("tab",), "fields": ("content_type",)},
+        ),
+        (
+            "Tabular fieldset for field: tags",
+            {"classes": ("tab",), "fields": ("tags",)},
+        ),
+        (
+            "Tabular fieldset for field: full_name",
+            {"classes": ("tab",), "fields": ("full_name",)},
+        ),
+        (
+            "Tabular fieldset for field: random_name",
+            {"classes": ("tab",), "fields": ("random_name",)},
+        ),
+        (
+            "Tabular fieldset for field: full_name_alias",
+            {"classes": ("tab",), "fields": ("full_name_alias",)},
+        ),
+        (
+            "Tabular fieldset for field: username_alias",
+            {"classes": ("tab",), "fields": ("username_alias",)},
+        ),
+        (
+            "Tabular fieldset for field: nickname",
+            {"classes": ("tab",), "fields": ("nickname",)},
+        ),
+    )
+
 
 class RelatedTableSection(TableSection):
     verbose_name = "Related log entries"
@@ -50,6 +125,29 @@ class SectionUserAdmin(UserAdmin):
         SomeTemplateSection,
         RelatedTableSection,
     ]
+
+    fieldsets = (
+        (None, {"fields": ("username", "password")}),
+        (
+            "Tabular fieldset for field: first_name",
+            {
+                "classes": ("tab",),
+                "fields": ("first_name",),
+            },
+        ),
+        (
+            "Tabular fieldset for field: last_name",
+            {"classes": ("tab",), "fields": ("last_name",)},
+        ),
+        (
+            "Tabular fieldset for field: email",
+            {"classes": ("tab",), "fields": ("email",)},
+        ),
+        (
+            "Tabular fieldset for field: is_active",
+            {"classes": ("tab",), "fields": ("is_active",)},
+        ),
+    )
 
 
 @admin.register(ActionUser)
